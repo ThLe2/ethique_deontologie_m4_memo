@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche mémo — LCB-FT : le cadre et les opérations atypiques</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Éthique et déontologie <span>/</span> Module 4</div><h1>LCB-FT : le cadre et les opérations atypiques</h1><p class="sous">Fiche mémo — blanchiment, financement du terrorisme, assujettis, vigilance, typologies</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="ETHIQUE_M4_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>Blanchiment et financement du terrorisme</h2>
+<div class="carte">
+<table><thead><tr><th>Infraction</th><th>Ce que c'est</th><th>Peine</th></tr></thead><tbody>
+<tr><td><b>Blanchiment</b><br>art. 324-1 C. pén.</td><td>Faciliter la justification mensongère de l'origine des biens ou revenus de l'auteur d'un crime ou d'un délit, ou apporter son concours à leur placement, leur dissimulation ou leur conversion. La fraude fiscale est un délit d'origine.</td><td><b>5 ans</b> et <b>375 000 €</b></td></tr>
+<tr><td><b>Blanchiment aggravé</b><br>art. 324-2 C. pén.</td><td>Commis de façon habituelle, en bande organisée, ou en utilisant les <b>facilités de son activité professionnelle</b>.</td><td><b>10 ans</b> et <b>750 000 €</b></td></tr>
+<tr><td><b>Financement du terrorisme</b><br>art. 421-2-2 C. pén.</td><td>Fournir, réunir ou gérer des fonds, même d'origine licite, en vue d'un acte de terrorisme.</td><td><b>10 ans</b> et <b>225 000 €</b></td></tr>
+</tbody></table>
+<div class="tri"><div><div class="h">1. Placement</div>Introduire les espèces dans le circuit financier : dépôts, change, achats.</div><div><div class="h">2. Empilement</div>Multiplier les opérations pour brouiller la piste : virements, sociétés écrans, contrats rachetés.</div><div><div class="h">3. Intégration</div>Réinvestir dans l'économie légale : immobilier, entreprise, remboursement de crédits.</div></div>
+</div>
+<h2><span class="num">2 ·</span>Le cadre</h2>
+<div class="carte">
+<table><thead><tr><th>Niveau</th><th>Qui ou quoi</th></tr></thead><tbody>
+<tr><td>International</td><td>Le <b>GAFI</b> fixe les recommandations et liste les pays à haut risque.</td></tr>
+<tr><td>Européen</td><td>Les directives anti-blanchiment ; le nouveau paquet de 2024 crée l'autorité européenne <b>AMLA</b> et un règlement applicable à partir de juillet 2027.</td></tr>
+<tr><td>Français</td><td>Art. <b>L. 561-1 et suivants CMF</b>. <b>Tracfin</b> reçoit les déclarations ; l'<b>ACPR</b> contrôle les banques, les assureurs et les intermédiaires.</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">LES ESPÈCES</span>Paiement en espèces d'un particulier résident à un professionnel : <b>1 000 €</b> au plus (art. L. 112-6 CMF). Dépôts ou retraits d'espèces cumulés au-delà de <b>10 000 € par mois</b> : communication systématique à Tracfin (COSI, art. L. 561-15-1 CMF).</div>
+</div>
+<h2><span class="num">3 ·</span>Les assujettis</h2>
+<div class="carte">
+<table><thead><tr><th>Professionnel</th><th>Assujetti ?</th></tr></thead><tbody>
+<tr><td>Établissements de crédit, sociétés de financement, établissements de paiement</td><td>Oui (art. L. 561-2, 1° CMF)</td></tr>
+<tr><td>Entreprises d'assurance vie et intermédiaires en assurance vie</td><td>Oui (art. L. 561-2 CMF)</td></tr>
+<tr><td>IOBSP</td><td>Oui, lorsqu'il agit en vertu d'un <b>mandat du client</b> et se voit <b>confier des fonds</b> (art. L. 561-2, 3° CMF)</td></tr>
+<tr><td>Mandataire d'une banque</td><td>Non directement : il applique la procédure de son mandant, pleinement assujetti</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">« NON ASSUJETTI » NE VEUT PAS DIRE « NON CONCERNÉ »</span>Le conseiller qui voit le client et collecte les pièces est le premier maillon du dispositif. Il remonte toute anomalie.</div>
+</div>
+<h2><span class="num">4 ·</span>L'approche par les risques</h2>
+<div class="carte">
+<table><thead><tr><th>Vigilance</th><th>Quand</th><th>Ce qu'elle suppose</th></tr></thead><tbody>
+<tr><td><b>Allégée</b></td><td>Risque faible, analysé et documenté</td><td>Obligations adaptées, jamais supprimées</td></tr>
+<tr><td><b>Normale</b></td><td>Cas général</td><td>Identifier, vérifier, connaître l'objet de la relation, suivre les opérations</td></tr>
+<tr><td><b>Renforcée</b></td><td>PPE, pays tiers à haut risque, opération inhabituelle</td><td>Origine des fonds et du patrimoine, accord de la hiérarchie, suivi rapproché</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">L'EXAMEN RENFORCÉ</span>Une opération particulièrement complexe, d'un montant inhabituellement élevé ou sans justification économique apparente impose de se renseigner sur l'origine des fonds, sa destination et l'identité du bénéficiaire, et de consigner le résultat (art. L. 561-10-2 CMF).</div>
+</div>
+<h2><span class="num">5 ·</span>Les opérations atypiques en banque</h2>
+<div class="carte">
+<table><thead><tr><th>Typologie</th><th>Ce que fait le client</th><th>Pourquoi c'est atypique</th></tr></thead><tbody>
+<tr><td><b>Schtroumpfage</b></td><td>Fractionne ses dépôts d'espèces en montants inférieurs aux seuils, parfois via plusieurs personnes ou comptes.</td><td>Il cherche à échapper aux contrôles.</td></tr>
+<tr><td><b>Raffinage</b></td><td>Échange des petites coupures contre des grosses.</td><td>Il réduit le volume d'espèces à transporter ou à cacher.</td></tr>
+<tr><td><b>Auto-prêt</b></td><td>Se prête à lui-même, via une société qu'il contrôle, souvent à l'étranger, ses propres fonds.</td><td>Le « prêt » sert à justifier l'arrivée de fonds illicites.</td></tr>
+<tr><td><b>Remboursement anticipé</b></td><td>Solde vite un crédit, en espèces ou avec des fonds sans origine claire.</td><td>L'argent sale s'intègre dans un bien.</td></tr>
+<tr><td><b>Compte de passage</b></td><td>Reçoit et renvoie aussitôt des fonds, sans lien avec son activité.</td><td>Le compte sert d'étape d'empilement.</td></tr>
+</tbody></table>
+</div>
+<h2><span class="num">6 ·</span>Les opérations atypiques en assurance</h2>
+<div class="carte">
+<table><thead><tr><th>Typologie</th><th>Le signal</th></tr></thead><tbody>
+<tr><td><b>Rachat précoce</b></td><td>Versement important puis rachat rapide, malgré les pénalités.</td></tr>
+<tr><td><b>Primes payées par un tiers</b></td><td>Le payeur n'a pas de lien apparent avec le souscripteur.</td></tr>
+<tr><td><b>Bénéficiaire sans lien</b></td><td>Changement de bénéficiaire au profit d'un tiers inconnu.</td></tr>
+<tr><td><b>Contrat surdimensionné</b></td><td>Versements sans rapport avec les revenus et le patrimoine connus.</td></tr>
+<tr><td><b>Nantissement</b></td><td>Contrat donné en garantie d'un prêt aussitôt mis en défaut.</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">AUCUN SIGNAL NE SUFFIT, AUCUN N'EST ANODIN</span>Un signal isolé appelle une question. Un faisceau appelle un examen renforcé et une transmission au correspondant LCB-FT.</div>
+</div>
+<h2><span class="num">7 ·</span>Ce qui tombe à l'examen</h2>
+<div class="carte">
+<ol class="q"><li>Blanchiment : 5 ans et 375 000 € ; aggravé : 10 ans et 750 000 €.</li><li>Le financement du terrorisme peut utiliser de l'argent propre.</li><li>Placement, empilement, intégration.</li><li>Schtroumpfage = fractionnement ; raffinage = petites coupures contre grosses ; auto-prêt = se prêter ses propres fonds.</li><li>Espèces : 1 000 € pour un résident ; COSI au-delà de 10 000 € par mois.</li><li>L'IOBSP est assujetti s'il agit sur mandat du client et reçoit des fonds.</li></ol>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
