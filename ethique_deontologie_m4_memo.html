@@ -60,7 +60,7 @@ footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 1
 @media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
 @media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}</style></head>
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}.src{font-size:13px;color:var(--gris-moyen);margin:26px 2px 0}@media print{h2{break-after:avoid;page-break-after:avoid}.carte{box-shadow:none}.carte>*:first-child{break-before:avoid}.carte,ol.q,table,.src{break-inside:avoid}td:first-child{white-space:normal!important;width:26%}footer{break-before:avoid;margin-top:14px}.src{margin-top:14px}}</style></head>
 <body>
 <header class="bandeau"><div class="wrap">
  <div class="chapitre">Éthique et déontologie <span>/</span> Module 4</div><h1>LCB-FT : le cadre et les opérations atypiques</h1><p class="sous">Fiche mémo — blanchiment, financement du terrorisme, assujettis, vigilance, typologies</p>
@@ -70,9 +70,9 @@ td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-t
 <h2><span class="num">1 ·</span>Blanchiment et financement du terrorisme</h2>
 <div class="carte">
 <table><thead><tr><th>Infraction</th><th>Ce que c'est</th><th>Peine</th></tr></thead><tbody>
-<tr><td><b>Blanchiment</b><br>art. 324-1 C. pén.</td><td>Faciliter la justification mensongère de l'origine des biens ou revenus de l'auteur d'un crime ou d'un délit, ou apporter son concours à leur placement, leur dissimulation ou leur conversion. La fraude fiscale est un délit d'origine.</td><td><b>5 ans</b> et <b>375 000 €</b></td></tr>
-<tr><td><b>Blanchiment aggravé</b><br>art. 324-2 C. pén.</td><td>Commis de façon habituelle, en bande organisée, ou en utilisant les <b>facilités de son activité professionnelle</b>.</td><td><b>10 ans</b> et <b>750 000 €</b></td></tr>
-<tr><td><b>Financement du terrorisme</b><br>art. 421-2-2 C. pén.</td><td>Fournir, réunir ou gérer des fonds, même d'origine licite, en vue d'un acte de terrorisme.</td><td><b>10 ans</b> et <b>225 000 €</b></td></tr>
+<tr><td><b>Blanchiment</b><br>art. 324-1 C. pén.</td><td>Faciliter la justification mensongère de l'origine des biens ou revenus de l'auteur d'un crime ou d'un délit, ou apporter son concours à leur placement, leur dissimulation ou leur conversion. La fraude fiscale est un délit d'origine.</td><td><b><span data-x="blanchiment_ans">5</span> ans</b> et <b><span data-x="blanchiment_amende">375 000</span> €</b></td></tr>
+<tr><td><b>Blanchiment aggravé</b><br>art. 324-2 C. pén.</td><td>Commis de façon habituelle, en bande organisée, ou en utilisant les <b>facilités de son activité professionnelle</b>.</td><td><b><span data-x="blanchiment_aggrave_ans">10</span> ans</b> et <b><span data-x="blanchiment_aggrave_amende">750 000</span> €</b></td></tr>
+<tr><td><b>Financement du terrorisme</b><br>art. 421-2-2 C. pén.</td><td>Fournir, réunir ou gérer des fonds, même d'origine licite, en vue d'un acte de terrorisme (peines : art. 421-5 C. pén.).</td><td><b><span data-x="fin_terrorisme_ans">10</span> ans</b> et <b><span data-x="fin_terrorisme_amende">225 000</span> €</b></td></tr>
 </tbody></table>
 <div class="tri"><div><div class="h">1. Placement</div>Introduire les espèces dans le circuit financier : dépôts, change, achats.</div><div><div class="h">2. Empilement</div>Multiplier les opérations pour brouiller la piste : virements, sociétés écrans, contrats rachetés.</div><div><div class="h">3. Intégration</div>Réinvestir dans l'économie légale : immobilier, entreprise, remboursement de crédits.</div></div>
 </div>
@@ -83,7 +83,7 @@ td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-t
 <tr><td>Européen</td><td>Les directives anti-blanchiment ; le nouveau paquet de 2024 crée l'autorité européenne <b>AMLA</b> et un règlement applicable à partir de juillet 2027.</td></tr>
 <tr><td>Français</td><td>Art. <b>L. 561-1 et suivants CMF</b>. <b>Tracfin</b> reçoit les déclarations ; l'<b>ACPR</b> contrôle les banques, les assureurs et les intermédiaires.</td></tr>
 </tbody></table>
-<div class="enc ci"><span class="t">LES ESPÈCES</span>Paiement en espèces d'un particulier résident à un professionnel : <b>1 000 €</b> au plus (art. L. 112-6 CMF). Dépôts ou retraits d'espèces cumulés au-delà de <b>10 000 € par mois</b> : communication systématique à Tracfin (COSI, art. L. 561-15-1 CMF).</div>
+<div class="enc ci"><span class="t">LES ESPÈCES</span>Paiement en espèces d'un particulier résident à un professionnel : <b><span data-x="especes_plafond_resident">1 000</span> €</b> au plus. Pour un non-résident, à titre personnel : <span data-x="especes_plafond_non_resident">10 000</span> €, ou <span data-x="especes_plafond_non_resident_lcbft">15 000</span> € s'il paie un professionnel assujetti à la LCB-FT (art. L. 112-6 et D. 112-3 CMF). Dépôts ou retraits d'espèces cumulés au-delà de <b><span data-x="cosi_seuil_mois">10 000</span> € par mois</b> : communication systématique à Tracfin (COSI, art. L. 561-15-1 CMF).</div>
 </div>
 <h2><span class="num">3 ·</span>Les assujettis</h2>
 <div class="carte">
@@ -125,11 +125,19 @@ td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-t
 </tbody></table>
 <div class="enc al"><span class="t">AUCUN SIGNAL NE SUFFIT, AUCUN N'EST ANODIN</span>Un signal isolé appelle une question. Un faisceau appelle un examen renforcé et une transmission au correspondant LCB-FT.</div>
 </div>
-<h2><span class="num">7 ·</span>Ce qui tombe à l'examen</h2>
+<h2><span class="num">7 ·</span>À retenir</h2>
 <div class="carte">
-<ol class="q"><li>Blanchiment : 5 ans et 375 000 € ; aggravé : 10 ans et 750 000 €.</li><li>Le financement du terrorisme peut utiliser de l'argent propre.</li><li>Placement, empilement, intégration.</li><li>Schtroumpfage = fractionnement ; raffinage = petites coupures contre grosses ; auto-prêt = se prêter ses propres fonds.</li><li>Espèces : 1 000 € pour un résident ; COSI au-delà de 10 000 € par mois.</li><li>L'IOBSP est assujetti s'il agit sur mandat du client et reçoit des fonds.</li></ol>
+<ol class="q"><li>Blanchiment : <span data-x="blanchiment_ans">5</span> ans et <span data-x="blanchiment_amende">375 000</span> € ; aggravé : <span data-x="blanchiment_aggrave_ans">10</span> ans et <span data-x="blanchiment_aggrave_amende">750 000</span> €.</li><li>Le financement du terrorisme peut utiliser de l'argent propre.</li><li>Placement, empilement, intégration.</li><li>Schtroumpfage = fractionnement ; raffinage = petites coupures contre grosses ; auto-prêt = se prêter ses propres fonds.</li><li>Espèces : <span data-x="especes_plafond_resident">1 000</span> € pour un résident ; COSI au-delà de <span data-x="cosi_seuil_mois">10 000</span> € par mois.</li><li>L'IOBSP est assujetti s'il agit sur mandat du client et reçoit des fonds.</li></ol>
 </div>
 
+<p class="src"><b>Sources consultées le 18 décembre 2026.</b> Code pénal, art. 324-1 et 324-2 · CMF, art. D. 112-3 (espèces), L. 561-2 (assujettis) · seuil mensuel des espèces communiquées à Tracfin. Les autres textes applicables sont cités au fil de la fiche.</p>
 <footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
 </div>
+<script>
+/* Montants et délais lus dans les paramètres du LMS ; à défaut, valeurs inscrites dans la page. */
+(function(){var P={"blanchiment_aggrave_amende": 750000, "blanchiment_aggrave_ans": 10, "blanchiment_amende": 375000, "blanchiment_ans": 5, "cosi_seuil_mois": 10000, "especes_plafond_non_resident": 10000, "especes_plafond_non_resident_lcbft": 15000, "especes_plafond_resident": 1000, "fin_terrorisme_amende": 225000, "fin_terrorisme_ans": 10},U="https://ibkvyjlglwufxvzxnysa.supabase.co/rest/v1/parametres_parcours?select=cle,valeur&cle=in.("+Object.keys(P).join(",")+")&apikey=sb_publishable_xUfZHSOHf4TnBRRyzU_qJA_TcXIMSKX";
+function calc(){document.querySelectorAll("[data-x]").forEach(function(e){try{var v=new Function(Object.keys(P).join(","),"return ("+e.dataset.x+")").apply(null,Object.keys(P).map(function(k){return P[k];}));
+if(isFinite(v))e.textContent=Number(v.toFixed(4)).toLocaleString("fr-FR");}catch(x){}});}
+fetch(U).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(l){l.forEach(function(o){if(o.valeur!==null)P[o.cle]=Number(o.valeur);});calc();document.documentElement.setAttribute("data-param","ok");}).catch(function(){});})();
+</script>
 </body></html>
